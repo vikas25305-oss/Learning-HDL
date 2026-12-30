@@ -1,0 +1,121 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x101305b10 .scope module, "tb_multiplexer" "tb_multiplexer" 2 14;
+ .timescale -9 -12;
+v0x8bd430000_0 .var "A", 0 0;
+v0x8bd4300a0_0 .var "B", 0 0;
+v0x8bd430140_0 .var "S", 0 0;
+v0x8bd4301e0_0 .net "Y", 0 0, L_0x10130f340;  1 drivers
+S_0x101304990 .scope begin, "$ivl_for_loop0" "$ivl_for_loop0" 2 28, 2 28 0, S_0x101305b10;
+ .timescale -9 -12;
+v0x10130e9d0_0 .var/i "i", 31 0;
+S_0x101304b10 .scope begin, "$ivl_for_loop1" "$ivl_for_loop1" 2 29, 2 29 0, S_0x101304990;
+ .timescale -9 -12;
+v0x10130e930_0 .var/i "j", 31 0;
+S_0x10130e770 .scope begin, "$ivl_for_loop2" "$ivl_for_loop2" 2 30, 2 30 0, S_0x101304b10;
+ .timescale -9 -12;
+v0x101305c90_0 .var/i "k", 31 0;
+S_0x10130ea70 .scope module, "uut" "multiplexer" 2 18, 2 3 0, S_0x101305b10;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /INPUT 1 "S";
+    .port_info 3 /OUTPUT 1 "Y";
+L_0x10130f190 .functor NOT 1, v0x8bd430140_0, C4<0>, C4<0>, C4<0>;
+L_0x10130f220 .functor AND 1, L_0x10130f190, v0x8bd430000_0, C4<1>, C4<1>;
+L_0x10130f2d0 .functor AND 1, v0x8bd430140_0, v0x8bd4300a0_0, C4<1>, C4<1>;
+L_0x10130f340 .functor OR 1, L_0x10130f220, L_0x10130f2d0, C4<0>, C4<0>;
+v0x10130ec90_0 .net "A", 0 0, v0x8bd430000_0;  1 drivers
+v0x10130ed30_0 .net "B", 0 0, v0x8bd4300a0_0;  1 drivers
+v0x10130edd0_0 .net "S", 0 0, v0x8bd430140_0;  1 drivers
+v0x10130ee70_0 .net "Y", 0 0, L_0x10130f340;  alias, 1 drivers
+v0x10130ef10_0 .net *"_ivl_0", 0 0, L_0x10130f190;  1 drivers
+v0x10130eff0_0 .net *"_ivl_2", 0 0, L_0x10130f220;  1 drivers
+v0x10130f090_0 .net *"_ivl_4", 0 0, L_0x10130f2d0;  1 drivers
+    .scope S_0x101305b10;
+T_0 ;
+    %vpi_call 2 24 "$dumpfile", "multiplexer.vcd" {0 0 0};
+    %vpi_call 2 25 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x101305b10 {0 0 0};
+    %vpi_call 2 27 "$monitor", "Time=%0t | A=%b | B=%b | S=%b | Y=%b", $time, v0x8bd430000_0, v0x8bd4300a0_0, v0x8bd430140_0, v0x8bd4301e0_0 {0 0 0};
+    %fork t_1, S_0x101304990;
+    %jmp t_0;
+    .scope S_0x101304990;
+t_1 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x10130e9d0_0, 0, 32;
+T_0.0 ; Top of for-loop
+    %load/vec4 v0x10130e9d0_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_0.1, 5;
+    %fork t_3, S_0x101304b10;
+    %jmp t_2;
+    .scope S_0x101304b10;
+t_3 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x10130e930_0, 0, 32;
+T_0.3 ; Top of for-loop
+    %load/vec4 v0x10130e930_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_0.4, 5;
+    %fork t_5, S_0x10130e770;
+    %jmp t_4;
+    .scope S_0x10130e770;
+t_5 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x101305c90_0, 0, 32;
+T_0.6 ; Top of for-loop
+    %load/vec4 v0x101305c90_0;
+    %cmpi/s 2, 0, 32;
+	  %jmp/0xz T_0.7, 5;
+    %load/vec4 v0x10130e9d0_0;
+    %pad/s 1;
+    %store/vec4 v0x8bd430000_0, 0, 1;
+    %load/vec4 v0x10130e930_0;
+    %pad/s 1;
+    %store/vec4 v0x8bd4300a0_0, 0, 1;
+    %load/vec4 v0x101305c90_0;
+    %pad/s 1;
+    %store/vec4 v0x8bd430140_0, 0, 1;
+    %delay 10000, 0;
+T_0.8 ; for-loop step statement
+    %load/vec4 v0x101305c90_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x101305c90_0, 0, 32;
+    %jmp T_0.6;
+T_0.7 ; for-loop exit label
+    %end;
+    .scope S_0x101304b10;
+t_4 %join;
+T_0.5 ; for-loop step statement
+    %load/vec4 v0x10130e930_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x10130e930_0, 0, 32;
+    %jmp T_0.3;
+T_0.4 ; for-loop exit label
+    %end;
+    .scope S_0x101304990;
+t_2 %join;
+T_0.2 ; for-loop step statement
+    %load/vec4 v0x10130e9d0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x10130e9d0_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ; for-loop exit label
+    %end;
+    .scope S_0x101305b10;
+t_0 %join;
+    %vpi_call 2 38 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "multiplexer.v";

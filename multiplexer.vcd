@@ -1,0 +1,81 @@
+$date
+	Wed Dec 30 20:27:36 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_multiplexer $end
+$var wire 1 ! Y $end
+$var reg 1 " A $end
+$var reg 1 # B $end
+$var reg 1 $ S $end
+$scope module uut $end
+$var wire 1 " A $end
+$var wire 1 # B $end
+$var wire 1 $ S $end
+$var wire 1 ! Y $end
+$upscope $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 % i [31:0] $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 & j [31:0] $end
+$scope begin $ivl_for_loop2 $end
+$var integer 32 ' k [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 '
+b0 &
+b0 %
+0$
+0#
+0"
+0!
+$end
+#10000
+1$
+b1 '
+#20000
+0$
+1#
+b1 &
+b0 '
+#30000
+1!
+1$
+b1 '
+#40000
+1!
+0$
+0#
+1"
+b1 %
+b0 &
+b0 '
+#50000
+0!
+1$
+b1 '
+#60000
+1!
+0$
+1#
+b1 &
+b0 '
+#70000
+1$
+b1 '
+#80000
+b10 %
+b10 &
+b10 '
